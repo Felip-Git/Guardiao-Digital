@@ -1,0 +1,91 @@
+rotulo,categoria,texto
+golpe,falso_parente,"Oi mãe, troquei de número. Salva esse aqui que o outro quebrou"
+golpe,falso_parente,"Oi pai tudo bem? Esse é meu número novo. Preciso de um favor urgente, consegue fazer um pix pra mim? Depois te devolvo"
+golpe,falso_parente,"Vó, meu celular caiu na água, tô usando esse. Pode me mandar 800 reais no pix? É urgente, não posso falar agora"
+golpe,falso_parente,"Oi tia é a Juliana, troquei de número. Tô com um problema no banco, me empresta 1.500 e amanhã devolvo?"
+golpe,falso_parente,"Oi mãe, salva meu número novo. Me faz um pix de 950 pra pagar um boleto que vence hoje, meu app tá bloqueado"
+golpe,falso_parente,"Pai, sou eu, perdi meu celular. Preciso pagar uma conta urgente, faz um pix nessa chave aqui que te explico depois. Não conta pra mãe"
+golpe,falso_banco,"BRADESCO: Compra não reconhecida de R$ 2.349,00. Se não foi você, ligue imediatamente para a central de segurança 0800 591 2234"
+golpe,falso_banco,Itaú informa: sua conta será bloqueada hoje. Atualize seus dados em itau-seguranca-app.online
+golpe,falso_banco,"Caixa: seu cartão foi clonado. Para estorno, informe o código de 6 dígitos que enviamos por SMS"
+golpe,falso_banco,"Olá, aqui é o gerente do seu banco. Detectamos movimentação suspeita. Me passa o token que aparece no app para cancelarmos"
+golpe,falso_banco,Seus pontos do cartão expiram hoje! Resgate agora: bit.ly/pontos-livelo-resgate
+golpe,falso_banco,Nubank: chave de segurança desatualizada. Sua conta será suspensa em 24 horas. Acesse nubank-atualizacao.site
+golpe,falso_banco,"Santander: limite liberado de R$ 5.000. Para ativar, confirme sua senha no link santander.cadastro-cliente.top"
+golpe,falso_governo,INSS: seu benefício será suspenso por falta de prova de vida. Regularize em inss-provadevida.com
+golpe,falso_governo,Receita Federal: seu CPF está irregular e será cancelado. Pague a taxa de regularização via pix ainda hoje
+golpe,falso_governo,Você tem valores a receber do governo! Consulte em valoresareceber-gov.xyz e resgate até amanhã
+golpe,falso_governo,DETRAN: sua CNH será suspensa por multa pendente. Pague em detran-multas.online para evitar a suspensão
+golpe,falso_governo,Gov.br informa: restituição do imposto de renda liberada. Clique no link para receber: http://restituicao-govbr.info
+golpe,falso_governo,FGTS: saque extraordinário disponível. Acesse o link abaixo e informe sua senha para liberar: caixa-fgts-saque.click
+golpe,premio_falso,"Parabéns! Seu número foi sorteado e você ganhou uma geladeira. Pague apenas o frete de R$ 49,90 para resgatar"
+golpe,premio_falso,"Você foi selecionado para receber um brinde grátis da Natura! Últimas unidades, resgate em brinde-natura.shop"
+golpe,premio_falso,PARABÉNS cliente! Você ganhou R$ 1.000 em compras. Clique e resgate: tinyurl.com/premio-cliente
+golpe,premio_falso,Prêmio do Dia das Mães: você foi contemplado com um celular novo. Envie seus dados para receber
+golpe,emprego_falso,"Vaga de renda extra! Ganhe até R$ 500 por dia curtindo vídeos no YouTube. Trabalhe de casa, chama no whats"
+golpe,emprego_falso,"Olá, somos da Shopee. Temos tarefas simples de avaliar produtos, ganhe R$ 300 por dia. Só precisa pagar o cadastro"
+golpe,emprego_falso,"Oportunidade para aposentados: trabalhe em casa e ganhe R$ 4.000 por mês. Vagas limitadas, responda hoje"
+golpe,cobranca_falsa,Seu nome será negativado no Serasa por dívida em aberto. Quite hoje com 90% de desconto pelo pix
+golpe,cobranca_falsa,Aviso de protesto: débito pendente em seu CPF. Evite ação judicial pagando o boleto em anexo até as 18h
+golpe,cobranca_falsa,Acordo especial! Sua dívida vencida pode ser quitada por R$ 99. Acesse serasa-acordo-limpanome.online
+golpe,cobranca_falsa,Conta de luz em atraso. O fornecimento será cortado hoje. Pague a taxa de religação via pix
+golpe,entrega_falsa,"Correios: sua encomenda está retida na alfândega. Pague a taxa de importação de R$ 37,40 em correios-rastreio.top"
+golpe,entrega_falsa,Seu pacote está aguardando pagamento de tributo. Acesse rb.gy/x7k2p para liberar a entrega
+golpe,entrega_falsa,"Encomenda não entregue por endereço incompleto. Atualize em http://192.168.45.10/correios e pague R$ 5,90"
+golpe,investimento_falso,Invista em bitcoin com lucro garantido! Rende 5% ao dia. Dobre seu dinheiro em 1 mês
+golpe,investimento_falso,Investimento seguro e sem risco: retorno garantido de 30% ao mês. Últimas vagas no grupo VIP
+golpe,investimento_falso,Ganhe dinheiro com criptomoeda sem saber nada. Coloque R$ 200 e receba R$ 2.000 em uma semana
+golpe,link_suspeito,Olha que absurdo essa foto sua que tá circulando: cutt.ly/foto-viral
+golpe,falso_banco,WhatsApp: sua conta será desativada. Me envia o código de 6 dígitos que chegou por SMS para manter ativa
+golpe,falso_parente,"Oi, é o Pedro do trabalho do seu filho. Ele pediu pra eu te avisar pra mandar 600 no pix dele nessa chave nova, é urgente"
+golpe,link_suspeito,Netflix: seu pagamento falhou. Atualize o cartão em netflix-pagamento.live para não perder a assinatura
+golpe,premio_falso,Mercado Livre sorteou você! Ganhou um vale de R$ 500. Resgate: mercadolivre-premios.vip
+golpe,falso_banco,Picpay: transferência de R$ 1.890 agendada. Não reconhece? Cancele em picpay-cancelar.online
+golpe,falso_governo,Bolsa Família: seu cadastro precisa ser atualizado hoje ou o benefício será cancelado. Envie foto do documento e a senha do gov.br
+golpe,falso_parente,"Mãe, me passa o código que chegou aí no seu celular, mandei por engano pro seu número"
+golpe,cobranca_falsa,IPVA em atraso. Evite multa e apreensão do veículo pagando agora: ipva-pagamento-sp.site
+legitima,nenhuma,"Oi mãe, chego aí no domingo pro almoço. Quer que eu leve alguma coisa?"
+legitima,nenhuma,"Vó, olha que linda a foto das crianças na escola hoje"
+legitima,nenhuma,"Pai, consegui a consulta pra quinta às 14h. Eu te levo"
+legitima,nenhuma,"Bom dia! Hoje tem reunião do grupo da igreja às 19h, não esqueça"
+legitima,nenhuma,"Feliz aniversário, tia! Muita saúde e paz. Beijos de todos nós"
+legitima,nenhuma,"Mãe, te mandei o pix do mercado que você pagou ontem, confere aí"
+legitima,nenhuma,"Comprei o remédio da pressão, deixo aí amanhã de manhã"
+legitima,nenhuma,"Pessoal, o churrasco de sábado vai ser na casa do Marcos"
+legitima,nenhuma,"Itaú: compra aprovada no cartão final 4421, R$ 45,90 em PADARIA PAO QUENTE. Dúvidas? Use o app"
+legitima,nenhuma,Seu código de verificação do WhatsApp é 482-913. Não compartilhe este código com ninguém
+legitima,nenhuma,"Consulta confirmada: Dra. Helena, dia 12/12 às 10h. Clínica Vida, Rua das Flores, 120"
+legitima,nenhuma,Farmácia São João: seu pedido está pronto para retirada na loja
+legitima,nenhuma,Lembrete: vacina da gripe disponível no posto de saúde do bairro até sexta
+legitima,nenhuma,"Oi Dona Maria, aqui é a Cláudia da costura. Seu vestido ficou pronto, pode buscar quando quiser"
+legitima,nenhuma,"Vô, ganhei o campeonato de futebol da escola! Depois te mostro a medalha"
+legitima,nenhuma,"O jogo vai passar às 16h na Globo, vem assistir aqui em casa"
+legitima,nenhuma,Sua fatura de energia de novembro já está disponível no aplicativo da distribuidora
+legitima,nenhuma,"Mãe, pode olhar se eu esqueci minha carteira aí?"
+legitima,nenhuma,"Bom dia, grupo! Segue a receita do bolo de fubá que prometi"
+legitima,nenhuma,"Pai, instalei o aplicativo do banco no seu celular, amanhã te ensino a usar"
+legitima,nenhuma,"Oi, a aula de hidroginástica de amanhã foi cancelada por causa da chuva"
+legitima,nenhuma,"Tia, o Lucas fez 5 anos hoje! Manda um áudio pra ele"
+legitima,nenhuma,Seu pedido foi entregue. Obrigado por comprar conosco!
+legitima,nenhuma,"Vou passar no banco amanhã pra resolver aquele assunto do cartão, te aviso"
+legitima,nenhuma,"Mãe, o médico disse que tá tudo bem com o exame. Fica tranquila"
+legitima,nenhuma,Atenção moradores: a água será desligada amanhã das 8h às 12h para manutenção. Síndico
+legitima,nenhuma,Oi vó! Vou aí no sábado te ajudar a configurar a letra maior no celular
+legitima,nenhuma,"Pessoal, a missa de sétimo dia será na quarta às 19h na Matriz"
+legitima,nenhuma,"Gov.br: seu login foi realizado em um novo dispositivo. Se foi você, ignore esta mensagem"
+legitima,nenhuma,"Nubank: Pix de R$ 120,00 recebido de JOSE SILVA"
+legitima,nenhuma,"Pai, acabei de chegar em casa, a viagem foi tranquila"
+legitima,nenhuma,"Esse fim de semana vai fazer frio, separa um casaco"
+legitima,nenhuma,"Dona Rosa, seu óculos novo chegou na ótica. Horário: 9h às 18h"
+legitima,nenhuma,"Oi, é a Ana do grupo de caminhada. Amanhã às 7h no parque?"
+legitima,nenhuma,"Mãe, me lembra de levar a forma de bolo de volta"
+legitima,nenhuma,Sua receita médica foi renovada. Retire na UBS com documento
+legitima,nenhuma,"Pessoal, quem vai no aniversário da vovó confirma aqui"
+legitima,nenhuma,"Vó, o vídeo que você pediu é esse: youtube.com/watch?v=abc123"
+legitima,nenhuma,"Oi tio, achei aquela foto antiga da família, olha que legal"
+legitima,nenhuma,"Pai, separei aqueles documentos do INSS pra gente levar na agência quinta-feira"
+legitima,nenhuma,Feliz Natal! Que o próximo ano seja cheio de saúde para todos
+legitima,nenhuma,"Mercado Pago: você pagou R$ 32,50 para SUPERMERCADO BOM PRECO"
+legitima,nenhuma,"Bom dia mãe, dormiu bem? Tomou o remédio?"
+legitima,nenhuma,"Pai, o conserto da geladeira ficou em 250, já paguei e você me devolve quando der"
+legitima,nenhuma,Amanhã passo aí pra gente ver aquele filme que você queria

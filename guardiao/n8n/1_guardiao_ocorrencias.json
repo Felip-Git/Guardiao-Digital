@@ -1,0 +1,156 @@
+{
+  "name": "Guardião Digital - Ocorrências e alertas da equipe",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "guardiao",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "fc104372-54f7-4989-a11f-99ae6088a9b1",
+      "name": "Evento do Guardião",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        200
+      ],
+      "webhookId": "42dcda4e-a13f-46a8-83d3-1a28d7d8c32d"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Transforma o evento recebido do Guardião em uma linha da planilha\nconst b = $input.first().json.body || {};\nreturn [{\n  json: {\n    data: (b.criado_em || '').replace('T', ' '),\n    evento: b.evento || '',\n    risco: b.risco || '',\n    tipo_golpe: b.categoria_nome || b.categoria || '',\n    canal: b.canal || '',\n    metodo: b.metodo || '',\n    contexto_numero: b.contexto || '',\n    pede_dinheiro: b.pede_dinheiro === undefined ? '' : (b.pede_dinheiro ? 'sim' : 'não'),\n    quiz_acertou: b.acertou === undefined ? '' : (b.acertou ? 'sim' : 'não'),\n    casos_24h: b.casos_24h || '',\n    usuario_anonimo: b.usuario || '',\n  }\n}];"
+      },
+      "id": "81d1deb2-1428-4b0e-89d9-d8c56c7f3f11",
+      "name": "Montar linha da planilha",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "url",
+          "value": "COLE_AQUI_O_LINK_DA_PLANILHA"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Ocorrencias"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      },
+      "id": "a3eadf12-f6a4-47b7-a12f-d6739151de34",
+      "name": "Registrar no Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        520,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Decide se a equipe precisa ser avisada no Telegram. Se não, o fluxo para aqui.\nconst b = $input.first().json.body || {};\nlet texto = null;\nif (b.evento === 'analise' && b.risco === 'alto') {\n  texto = `🚨 *Golpe de alto risco analisado*\\nTipo: ${b.categoria_nome}\\nCanal: ${b.canal} | Método: ${b.metodo}`;\n} else if (b.evento === 'contexto_numero' && b.contexto === 'novo') {\n  texto = `📱 *Pedido de dinheiro vindo de número novo*\\nO usuário foi orientado a ligar para o número antigo.`;\n} else if (b.evento === 'alerta_familiar') {\n  texto = `👨‍👩‍👧 *Familiar avisado*\\n${b.qtd_familiares} familiar(es) receberam alerta sobre: ${b.categoria_nome}`;\n} else if (b.evento === 'golpe_em_alta') {\n  texto = `📈 *GOLPE EM ALTA*\\n${b.categoria_nome}\\n${b.casos_24h} casos nas últimas 24h (${b.fator}x a média diária).\\nAvisos preventivos enviados: ${b.avisos_enviados}`;\n}\nreturn texto ? [{ json: { texto } }] : [];"
+      },
+      "id": "0b406107-0ee1-4c8f-80d9-46ff22a5f34f",
+      "name": "Precisa avisar a equipe?",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "COLOQUE_AQUI_O_CHAT_ID_DA_EQUIPE",
+        "text": "={{ $json.texto }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "Markdown"
+        }
+      },
+      "id": "b81b0c47-4a06-4103-be03-a6d3fc45e77c",
+      "name": "Avisar equipe no Telegram",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        520,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 🛡️ Guardião Digital → n8n\nO bot envia eventos **anônimos** para este webhook.\n\n1. Copie a **Production URL** do nó *Evento do Guardião* para `N8N_WEBHOOK_URL` no `.env`.\n2. No Google Sheets, crie uma planilha com uma aba chamada **Ocorrencias** e cole o link no nó da planilha.\n3. No nó do Telegram, escolha a credencial (token do bot) e coloque o chat_id da equipe.\n4. Ative o fluxo (botão *Active*).",
+        "height": 300,
+        "width": 420
+      },
+      "id": "7f589e0e-b03b-4de1-b339-d2994e379a0c",
+      "name": "Leia-me",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -20,
+        -260
+      ]
+    }
+  ],
+  "connections": {
+    "Evento do Guardião": {
+      "main": [
+        [
+          {
+            "node": "Montar linha da planilha",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Precisa avisar a equipe?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Montar linha da planilha": {
+      "main": [
+        [
+          {
+            "node": "Registrar no Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Precisa avisar a equipe?": {
+      "main": [
+        [
+          {
+            "node": "Avisar equipe no Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "active": false
+}

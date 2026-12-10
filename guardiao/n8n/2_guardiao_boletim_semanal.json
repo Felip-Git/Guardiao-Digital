@@ -1,0 +1,140 @@
+{
+  "name": "Guardião Digital - Boletim semanal",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "id": "02ac03d6-5112-4366-b24e-55a5fab7afdc",
+      "name": "Toda segunda às 9h",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "mode": "url",
+          "value": "COLE_AQUI_O_LINK_DA_PLANILHA"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Ocorrencias"
+        },
+        "options": {}
+      },
+      "id": "4c1501c3-45ce-4c5b-966f-e4ffa509102c",
+      "name": "Ler ocorrências da planilha",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        260,
+        0
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Resume as ocorrências dos últimos 7 dias em um boletim\nconst linhas = $input.all().map(i => i.json);\nconst limite = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);\nconst semana = linhas.filter(l => l.data && new Date(String(l.data).replace(' ', 'T')) >= limite);\n\nconst analises = semana.filter(l => l.evento === 'analise');\nconst altos = analises.filter(l => l.risco === 'alto').length;\nconst medios = analises.filter(l => l.risco === 'medio').length;\nconst familiares = semana.filter(l => l.evento === 'alerta_familiar').length;\nconst ondas = semana.filter(l => l.evento === 'golpe_em_alta').map(l => l.tipo_golpe);\nconst numeroNovo = semana.filter(l => l.evento === 'contexto_numero' && l.contexto_numero === 'novo').length;\nconst quiz = semana.filter(l => l.evento === 'quiz');\nconst acertos = quiz.filter(l => l.quiz_acertou === 'sim').length;\nconst usuarios = new Set(semana.map(l => l.usuario_anonimo).filter(Boolean)).size;\n\nconst contagem = {};\nfor (const l of analises) {\n  if (l.tipo_golpe && l.tipo_golpe !== 'Nenhum golpe identificado' && l.risco !== 'baixo')\n    contagem[l.tipo_golpe] = (contagem[l.tipo_golpe] || 0) + 1;\n}\nconst top = Object.entries(contagem).sort((a, b) => b[1] - a[1]).slice(0, 3);\nconst pct = (n, t) => t ? Math.round(100 * n / t) + '%' : '—';\n\nlet texto = `📊 *Boletim semanal do Guardião Digital*\\n\\n`;\ntexto += `👥 Pessoas atendidas: ${usuarios}\\n`;\ntexto += `📨 Mensagens analisadas: ${analises.length}\\n`;\ntexto += `🔴 Alto risco: ${altos} (${pct(altos, analises.length)})\\n`;\ntexto += `🟡 Risco médio: ${medios} (${pct(medios, analises.length)})\\n`;\ntexto += `📱 Pedidos de dinheiro de número novo: ${numeroNovo}\\n`;\ntexto += `👨‍👩‍👧 Alertas a familiares: ${familiares}\\n`;\nif (top.length) texto += `\\n*Golpes mais comuns*\\n` + top.map(([t, n], i) => `${i + 1}. ${t}: ${n}`).join('\\n') + '\\n';\nif (ondas.length) texto += `\\n📈 Golpes que dispararam: ${[...new Set(ondas)].join(', ')}\\n`;\nif (quiz.length) texto += `\\n🎯 Treino anti-golpe: ${quiz.length} respostas, ${pct(acertos, quiz.length)} de acerto\\n`;\nreturn [{ json: { texto } }];"
+      },
+      "id": "9f9296dc-a3a0-4864-8383-f3cb9693d6cb",
+      "name": "Montar boletim",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "COLOQUE_AQUI_O_CHAT_ID_DA_EQUIPE",
+        "text": "={{ $json.texto }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "Markdown"
+        }
+      },
+      "id": "4a445ef9-5abb-49d6-b767-99b6561d5911",
+      "name": "Enviar boletim no Telegram",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        780,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 📊 Boletim semanal\nLê a planilha preenchida pelo fluxo *Ocorrências* e envia um resumo da semana no Telegram.\n\nPara testar agora, clique em **Test workflow**.",
+        "height": 200,
+        "width": 380
+      },
+      "id": "e8536d7e-7e6c-4a8d-9c68-634d2abd0844",
+      "name": "Leia-me",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -20,
+        -240
+      ]
+    }
+  ],
+  "connections": {
+    "Toda segunda às 9h": {
+      "main": [
+        [
+          {
+            "node": "Ler ocorrências da planilha",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler ocorrências da planilha": {
+      "main": [
+        [
+          {
+            "node": "Montar boletim",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Montar boletim": {
+      "main": [
+        [
+          {
+            "node": "Enviar boletim no Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "active": false
+}

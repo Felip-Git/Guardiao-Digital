@@ -1,0 +1,31 @@
+rotulo,categoria,texto
+golpe,falso_parente,"Oi vó, tô com número novo, anota aí. Tô precisando de 400 reais pra hoje, você me ajuda?"
+golpe,falso_banco,Banco do Brasil: identificamos acesso suspeito. Confirme sua identidade em bb-seguranca-online.com
+golpe,falso_governo,"Meu INSS: atualização cadastral obrigatória até amanhã, senão o pagamento será bloqueado. Link: meuinss-atualiza.site"
+golpe,entrega_falsa,"Sua encomenda foi taxada. Pague R$ 12,90 para liberação: s.id/rastreio-br"
+golpe,premio_falso,Você ganhou um kit de panelas! Pague só o envio para receber em casa
+golpe,emprego_falso,"Trabalho em casa com renda extra garantida, só precisa curtir posts. Chama no privado"
+golpe,investimento_falso,Grupo de investimento: coloque R$ 500 e receba R$ 5.000 em 7 dias. Lucro garantido
+golpe,cobranca_falsa,Último aviso: débito pendente no seu CPF. Regularize hoje para evitar protesto
+golpe,falso_banco,"Central de segurança Caixa: vamos enviar um código por SMS, por favor me informe para cancelar a compra"
+golpe,falso_parente,"Mãe, sou eu, esse é meu novo número. Não posso falar agora, tô numa reunião, mas preciso que você pague um boleto pra mim"
+golpe,link_suspeito,Você viu isso? Saiu seu nome na lista: noticias-urgentes.buzz/lista
+golpe,falso_governo,Receita Federal: você caiu na malha fina. Pague a multa hoje para evitar bloqueio do CPF
+golpe,falso_banco,Sua conta Inter será desativada por inatividade. Reative em inter-reativar.click
+golpe,premio_falso,Parabéns! Você foi selecionado na promoção de aniversário do supermercado. Resgate seu vale em tinyurl.com/vale-mercado
+golpe,falso_parente,"Oi pai, troquei de celular. Me faz um favor? Preciso pagar uma coisa e meu cartão não passou"
+legitima,nenhuma,"Oi mãe, cheguei bem no trabalho. Beijo"
+legitima,nenhuma,"Vó, sábado tem apresentação da Laura na escola às 10h, você vem?"
+legitima,nenhuma,"Bradesco: Pix enviado de R$ 80,00 para MARIA SOUZA"
+legitima,nenhuma,"Pai, comprei o presente da mãe, depois a gente divide"
+legitima,nenhuma,"Lembrete da clínica: exame de sangue amanhã às 7h, venha em jejum"
+legitima,nenhuma,Seu código de acesso ao gov.br é 551204. Não compartilhe esse código
+legitima,nenhuma,"Pessoal do condomínio, o elevador volta a funcionar amanhã"
+legitima,nenhuma,"Tio, a festa vai ser no salão da igreja, 20h"
+legitima,nenhuma,"Mãe, você viu meu guarda-chuva? Acho que esqueci aí"
+legitima,nenhuma,Correios: seu objeto foi entregue ao destinatário
+legitima,nenhuma,"Oi, Dona Lúcia, a reunião do clube do livro mudou para quinta"
+legitima,nenhuma,"Vô, olha o gol que eu fiz no treino!"
+legitima,nenhuma,Sua consulta de retorno foi marcada para 15/01 às 9h30
+legitima,nenhuma,"Pai, paguei a conta de luz pelo app, já está em dia"
+legitima,nenhuma,Bom dia! Hoje a feira do bairro vai até meio-dia
